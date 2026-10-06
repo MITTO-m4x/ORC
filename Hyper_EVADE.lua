@@ -51,4 +51,4 @@ task.delay(2, function()
 end)
 
 -- Main Script Execution
-loadstring(game:HttpGet("https://raw.githubusercontent.com/MITTO-m4x/Hyper_M4X_EVA/refs/heads/main/Game/EVADE_NEO_AIL_IN_1.lua"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/MITTO-m4x/Neo_EVADE/refs/heads/main/EVADE/NEO_EVADE.lua"))()
