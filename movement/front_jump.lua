@@ -1,3 +1,4 @@
+-- agent Neo studio | Fix visual bug: movement/front_jump.lua
 local FrontJumpConfig = getgenv().NeoFrontJumpConfig
   or {
     Enabled = false,
