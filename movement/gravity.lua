@@ -1,3 +1,4 @@
+-- agent Neo studio | Update modules: movement/gravity.lua
 local gravityEnabled = false
 local originalGravity = workspace.Gravity
 local gravityValue = 10
