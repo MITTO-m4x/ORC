@@ -35,118 +35,39 @@ local function sodaSpeedBoost(kind)
     end
   )
 end
-local function sodaApplyHook()
-  if sodaHooked then return end
-  if type(getrawmetatable) ~= "function" or type(newcclosure) ~= "function" then return end
-  sodaMeta = getrawmetatable(game)
-  sodaOld = sodaMeta.__namecall
-  local old = sodaOld
-  pcall(setreadonly, sodaMeta, false)
-  sodaMeta.__namecall = newcclosure(function(self, ...)
-    local method = getnamecallmethod and getnamecallmethod() or ""
-    if method == "FireServer" or method == "fireServer" then
-
-    end
-
-    return old(self, ...)
-  end)
-  pcall(setreadonly, sodaMeta, true)
-  sodaHooked = true
-end
-
-local function sodaApplyHookReal()
-  if sodaHooked then return true end
-  if type(getrawmetatable) ~= "function" or type(newcclosure) ~= "function" then return false end
-  local ok = pcall(function()
-    sodaMeta = getrawmetatable(game)
-    sodaOld = sodaMeta.__namecall
-    local old = sodaOld
-    setreadonly(sodaMeta, false)
-    sodaMeta.__namecall = newcclosure(function(self, ...)
-      local args = { ... }
-      local method = (getnamecallmethod and getnamecallmethod()) or ""
-      if tostring(method) == "FireServer" then
-
-      end
-
-      return old(self, ...)
-    end)
-    setreadonly(sodaMeta, true)
-    sodaHooked = true
-  end)
-  return ok and sodaHooked
-end
-
-local sodaClientConn = nil
 local function sodaWireClient()
-  if sodaClientConn then return end
-  pcall(function()
-    local ev = getgenv().NeoEventsProxy and getgenv().NeoEventsProxy:FindFirstChild("SharedUISetType")
-
-  end)
-
-  pcall(function()
-    if type(getrawmetatable) ~= "function" then return end
-    sodaMeta = getrawmetatable(game)
-    sodaOld = sodaMeta.__namecall
-    local old = sodaOld
-    setreadonly(sodaMeta, false)
-    sodaMeta.__namecall = newcclosure(function(self, ...)
-      local method = getnamecallmethod()
-      if method == "FireServer" and sodaEndless then
-
-      end
-      local r = old(self, ...)
-      return r
-    end)
-    setreadonly(sodaMeta, true)
-    sodaHooked = true
-  end)
-
-  if sodaClientConn then sodaClientConn:Disconnect() end
-  local lastBoost = 0
-  sodaClientConn = RunService.Heartbeat:Connect(function()
-    if not (sodaEndless or sodaBoost) then return end
-    if tick() - lastBoost < 0.35 then return end
-    local char = LP.Character
-    if not char then return end
-    local tool = char:FindFirstChildOfClass("Tool")
-    if tool and (tool.Name == "Cola" or tool.Name:lower():find("cola")) then
-
-    end
-  end)
-
-  pcall(function()
-    if not (getrawmetatable and setreadonly and newcclosure and getnamecallmethod) then return end
-    local meta = getrawmetatable(game)
-    local old = meta.__namecall
-    setreadonly(meta, false)
-    meta.__namecall = newcclosure(function(self, ...)
-      local args = { ... }
-      local method = getnamecallmethod()
-      if method == "FireServer" and #args >= 1 then
-        local content = args[1]
-        if type(content) == "string" and content == "\1\1\1" then
-          if sodaEndless then
-            task.defer(function()
-              sodaSpeedBoost()
-              sodaVignette()
-            end)
-          elseif sodaBoost then
-            task.defer(function()
-              sodaSpeedBoost("FakeCola")
-              sodaVignette()
-            end)
+  if not sodaHooked then
+    pcall(function()
+      if not (getrawmetatable and setreadonly and newcclosure and getnamecallmethod) then return end
+      local meta = getrawmetatable(game)
+      local old = meta.__namecall
+      setreadonly(meta, false)
+      meta.__namecall = newcclosure(function(self, ...)
+        local method = getnamecallmethod()
+        if method == "FireServer" then
+          local content = ...
+          if type(content) == "string" and content == "\1\1\1" then
+            if sodaEndless then
+              task.defer(function()
+                sodaSpeedBoost()
+                sodaVignette()
+              end)
+            elseif sodaBoost then
+              task.defer(function()
+                sodaSpeedBoost("FakeCola")
+                sodaVignette()
+              end)
+            end
           end
         end
-      end
-      return old(self, ...)
+        return old(self, ...)
+      end)
+      setreadonly(meta, true)
+      sodaHooked = true
+      sodaMeta = meta
+      sodaOld = old
     end)
-    setreadonly(meta, true)
-    sodaHooked = true
-    sodaMeta = meta
-    sodaOld = old
-  end)
+  end
 end
 
 sodaSec:Toggle({

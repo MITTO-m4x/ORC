@@ -66,8 +66,12 @@ getgenv().NeoIter = function(list, batch)
 end
 do
   local _camHeld = false
+  local _camGuardAcc = 0
   pcall(function() RunService:UnbindFromRenderStep("NeoCamGuard") end)
-  RunService:BindToRenderStep("NeoCamGuard", Enum.RenderPriority.First.Value, function()
+  RunService:BindToRenderStep("NeoCamGuard", Enum.RenderPriority.First.Value, function(dt)
+    _camGuardAcc = _camGuardAcc + (dt or 0.016)
+    if _camGuardAcc < 0.05 then return end
+    _camGuardAcc = 0
     local cam = workspace.CurrentCamera
     if not cam then return end
     local sub = cam.CameraSubject

@@ -252,13 +252,18 @@ local function startBots()
   _G.NextbotESPRunning = true
   if botConn then return end
   botAcc = BOT_SCAN
+  local updAcc = 0
   botConn = RunService.RenderStepped:Connect(function(dt)
     if not BotCfg.Enabled then return end
-    botAcc = botAcc + (dt or 0)
+    dt = dt or 0.016
+    botAcc = botAcc + dt
     if botAcc >= BOT_SCAN then
       botAcc = 0
       pcall(scanBots)
     end
+    updAcc = updAcc + dt
+    if updAcc < 0.033 then return end
+    updAcc = 0
     botPhase = (((tick() * 0.85) % 1) * 2) - 1
     for m, d in pairs(Bots) do
       pcall(updateBot, m, d)

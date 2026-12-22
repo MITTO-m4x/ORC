@@ -139,8 +139,12 @@ pcall(function()
       savedLighting.Brightness = Lighting.Brightness
       savedLighting.Ambient = Lighting.Ambient
     end)
-    antiConn = RunService.Heartbeat:Connect(function()
+    local antiAcc = 0
+    antiConn = RunService.Heartbeat:Connect(function(dt)
       if not getgenv().NeoAntiEffects then return end
+      antiAcc = antiAcc + (dt or 0.016)
+      if antiAcc < 0.25 then return end
+      antiAcc = 0
       pcall(function()
 
         for _, fx in ipairs(Lighting:GetChildren()) do
@@ -175,9 +179,12 @@ pcall(function()
       nucleiteConn = nil
     end
     if not on then return end
-    nucleiteConn = RunService.Heartbeat:Connect(function()
+    local nucleiteAcc = 0
+    nucleiteConn = RunService.Heartbeat:Connect(function(dt)
       if not getgenv().NeoNucleite then return end
-
+      nucleiteAcc = nucleiteAcc + (dt or 0.016)
+      if nucleiteAcc < 0.5 then return end
+      nucleiteAcc = 0
       pcall(function()
         local pg = LP:FindFirstChild("PlayerGui")
         if not pg then return end

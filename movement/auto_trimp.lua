@@ -584,7 +584,19 @@ LP.CharacterAdded:Connect(function()
   ClearActiveForce()
   if Config.ForwardEnabled or Config.BackwardEnabled then ResetTrimpSpeed() end
 end)
-Services.Run.RenderStepped:Connect(function() UpdateEvadeSpeedometer() end)
+local _trimpSpeedAcc = 0
+local _trimpSpeedNextFind = 0
+Services.Run.RenderStepped:Connect(function(dt)
+  _trimpSpeedAcc = _trimpSpeedAcc + (dt or 0.016)
+  if _trimpSpeedAcc < 0.1 then return end
+  _trimpSpeedAcc = 0
+  if not speedLabel or not speedLabel.Parent then
+    local now = os.clock()
+    if now < _trimpSpeedNextFind then return end
+    _trimpSpeedNextFind = now + 1
+  end
+  UpdateEvadeSpeedometer()
+end)
 ToggleMainLoop(Config.ForwardEnabled or Config.BackwardEnabled)
 print("AutoTrimp Pro v4.3 Loaded Successfully!")
 pcall(function()

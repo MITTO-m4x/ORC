@@ -25,14 +25,19 @@ local function placeArrow(box, cam, worldPos, dist, range, nearColor, farColor)
   box.Visible = true
 end
 
+local _hudAcc = 0
 local function frame(dt)
   fpsAvg = fpsAvg * 0.9 + dt * 0.1
   if not (S.speed or S.trainer or S.round or S.downedList or S.downedArrow or S.radar or S.alert) then return end
+  _hudAcc = _hudAcc + (dt or 0.016)
+  if _hudAcc < 0.066 then return end
+  dt = _hudAcc
+  _hudAcc = 0
   ensureGui()
   local root, hum = myParts()
   local cam = workspace.CurrentCamera
   acc = acc + dt
-  if acc >= 0.2 then
+  if acc >= 0.5 then
     acc = 0
     if S.round or S.downedList or S.downedArrow or S.radar or S.alert then pcall(refreshData) end
   end

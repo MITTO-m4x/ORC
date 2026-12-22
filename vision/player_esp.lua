@@ -384,11 +384,12 @@ task.spawn(function()
 
     do
 
-      local _espGradSkip = 0
-      RunService.Heartbeat:Connect(function()
+      local _espGradAcc = 0
+      RunService.Heartbeat:Connect(function(dt)
         if not Config.Enabled then return end
-        _espGradSkip = _espGradSkip + 1
-        if _espGradSkip % 2 == 1 then return end
+        _espGradAcc = _espGradAcc + (dt or 0.016)
+        if _espGradAcc < 0.05 then return end
+        _espGradAcc = 0
         local style = Config.NameStyle or "Phantom"
         if style == "Solid" then return end
         local t = tick()
@@ -398,8 +399,12 @@ task.spawn(function()
         for _, data in pairs(Active or {}) do
           local gui = data.NameGui
           if gui and gui.Parent then
-            local label = gui:FindFirstChild("Name")
-            local grad = label and label:FindFirstChild("PhantomGrad")
+            local grad = data._grad
+            if not (grad and grad.Parent) then
+              local label = gui:FindFirstChild("Name")
+              grad = label and label:FindFirstChild("PhantomGrad")
+              data._grad = grad
+            end
             if grad and grad.Enabled then
               grad.Offset = Vector2.new(ox, 0)
               grad.Rotation = 0
@@ -564,8 +569,12 @@ task.spawn(function()
       end
     end
 
-    RunService.RenderStepped:Connect(function()
+    local _espUpdateAcc = 0
+    RunService.RenderStepped:Connect(function(dt)
       if not Config.Enabled then return end
+      _espUpdateAcc = _espUpdateAcc + (dt or 0.016)
+      if _espUpdateAcc < 0.033 then return end
+      _espUpdateAcc = 0
       for _, player in ipairs(Players:GetPlayers()) do
         if player ~= LP then
           local data = Active[player]

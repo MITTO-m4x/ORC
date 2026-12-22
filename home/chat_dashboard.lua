@@ -17,6 +17,10 @@ task.spawn(function()
     end)
     if type(raw) ~= "string" or #raw < 1000 then raw = game:HttpGet(NEO_CHAT_URL) end
     assert(type(raw) == "string" and #raw > 1000, "NeoChat source empty")
+    -- Throttle NeoChat background network polling to avoid mobile stalls/freezes
+    raw = raw:gsub("FB_POLL_RATE = 3", "FB_POLL_RATE = 10")
+    raw = raw:gsub("WATCH_RATE = 4", "WATCH_RATE = 15")
+    raw = raw:gsub("task%.wait%(20%)", "task.wait(45)")
     local NeoChat = loadstring(raw)()
     local T = (getgenv and getgenv().Tabs) or Tabs
     local WU = WindUI or getgenv().WindUI or _G.WindUI

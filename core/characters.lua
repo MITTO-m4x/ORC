@@ -15,7 +15,7 @@ NeoCharService = function()
   end
   if not getgenv().NeoAllLoaded then return _neoCharFallback or nil end
 
-  if not _neoCharScanning and type(getgc) == "function" and _neoCharAttempts < 4 and os.clock() - _neoCharLastScan > 20 then
+  if not _neoCharScanning and type(getgc) == "function" and _neoCharAttempts < 2 and os.clock() - _neoCharLastScan > 30 then
     _neoCharScanning = true
     _neoCharAttempts = _neoCharAttempts + 1
     _neoCharLastScan = os.clock()
@@ -23,7 +23,7 @@ NeoCharService = function()
       local ok, gcTable = pcall(getgc, true)
       if ok and type(gcTable) == "table" then
         for i = 1, #gcTable do
-          if i % 500 == 0 then task.wait() end
+          if i % 1000 == 0 then task.wait() end
           local v = gcTable[i]
           if type(v) == "table" then
             local ok2, fn = pcall(rawget, v, "GetCharacters")
@@ -32,7 +32,6 @@ NeoCharService = function()
               break
             end
           end
-          if i % 500 == 0 then task.wait() end
         end
       end
       _neoCharScanning = false

@@ -60,7 +60,7 @@ local function setTimerForce(state)
   timerConn = RunService.Heartbeat:Connect(function(dt)
     if not timerForceOn then return end
     acc = acc + dt
-    if acc < 0.25 then return end
+    if acc < 0.5 then return end
     acc = 0
     scanAndForceTimers()
   end)
