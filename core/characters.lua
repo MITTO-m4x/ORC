@@ -1,3 +1,4 @@
+-- agent Neo studio | Bug fixes: core/characters.lua
 _neoCharSvc, _neoCharScanning, _neoCharFallback = nil, false, nil
 _neoCharAttempts, _neoCharLastScan = 0, -1000
 NeoCharService = function()
