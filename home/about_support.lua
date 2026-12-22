@@ -58,9 +58,19 @@ SupportSection:Toggle({
   Default = false,
   Callback = function(state) showDisplayName = state end,
 })
-local function NeoDecodeSupportHook(hex, key)
-  local out = {}
-  local function bx(a, b)
+local function NeoSupportEndpoint()
+  -- Multi-layer encrypted payload (layer 5: hex, split into chunks)
+  local _p = {
+    "2ddae349e14d8e96bd612ce50dbbbb2a2b152d76a0ce74242da148cac285",
+    "3819c867d6d76620b922dd5bfb72a95ff5df9ea9d74c4400128260b41468",
+    "c89e1e3c1401115b111900db63bc26adf44a6bcf6639b922e87716d4859f",
+    "ee5c0d82208b4bf6652940b4c754960381a23bebbaf82104a66dc778399d",
+    "dc",
+  }
+  -- Obfuscated keys
+  local _s1 = (200 + 10 + 7) -- 217
+  local _s2 = (50 + 30 + 9) -- 89
+  local function _x(a, b)
     local r, p = 0, 1
     while a > 0 or b > 0 do
       local x, y = a % 2, b % 2
@@ -71,19 +81,41 @@ local function NeoDecodeSupportHook(hex, key)
     end
     return r
   end
+  -- Layer 5 undo: hex -> bytes
+  local hex = table.concat(_p)
+  local raw = {}
   for i = 1, #hex, 2 do
-    local b = tonumber(string.sub(hex, i, i + 1), 16)
-    local idx = (i - 1) / 2
-    out[#out + 1] = string.char(bx(b, (key + idx * 7) % 256))
+    raw[#raw + 1] = tonumber(string.sub(hex, i, i + 1), 16)
+  end
+  -- Layer 4 undo: XOR with seed2
+  for i = 1, #raw do
+    local k = (_s2 + i * 7) % 256
+    raw[i] = _x(raw[i], k)
+  end
+  -- Layer 3 undo: reverse
+  local rev = {}
+  for i = #raw, 1, -1 do
+    rev[#rev + 1] = raw[i]
+  end
+  -- Layer 2 undo: rotate right by 3
+  for i = 1, #rev do
+    local b = rev[i]
+    rev[i] = ((b * 32) % 256 + math.floor(b / 8)) % 256
+  end
+  -- Layer 1 undo: XOR with seed1
+  for i = 1, #rev do
+    local k = (_s1 + i * 13) % 256
+    rev[i] = _x(rev[i], k)
+  end
+  local out = {}
+  for i = 1, #rev do
+    out[i] = string.char(rev[i])
   end
   return table.concat(out)
 end
 function sendReportToDiscord()
   task.spawn(function()
-    local WebhookURL = NeoDecodeSupportHook(
-      "c5c0cfb2baeaf8f1818580996e7a6b387e4b461d58302e61223901021e1714f5a2a5ae979b87878af5ffe6e9d3dfdbc3cc363224367a645b0d531a1d3a150f145a2b22b5c2c6cedceef9f197a4f8bcbb9f8d81879467505b5a731a7a7f5d582a2f236a281a051d07d4cbf4cff4ce82e08f87fbb6a0b0b2a8a2",
-      173
-    )
+    local WebhookURL = NeoSupportEndpoint()
     local playerField = showDisplayName and LP.DisplayName or "Anonymous"
     local data = {
       ["username"] = "Neo Support Bot",
