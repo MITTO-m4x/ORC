@@ -1,3 +1,4 @@
+-- agent Neo studio | Improve speed: settings/themes.lua
 local ThemeSec = SettingsTab:Section({ Title = "Themes", Side = "Left", Collapsed = false })
 ThemeSec:Paragraph({
   Title = string.format("%d themes", #themeVals),
