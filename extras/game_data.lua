@@ -1,3 +1,4 @@
+-- agent Neo studio | General improvements: extras/game_data.lua
 local function myParts()
   local c = LP.Character
   return c and c:FindFirstChild("HumanoidRootPart"), c and c:FindFirstChildOfClass("Humanoid")
