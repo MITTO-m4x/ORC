@@ -1,3 +1,4 @@
+-- agent Neo studio | Update core: farm/farm_menu.lua
 -- agent Neo studio | Update themes: farm/farm_menu.lua
 local FarmSystemsSection = AutoTab:Section({
   Title = "Farm Systems",
