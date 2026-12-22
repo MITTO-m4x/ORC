@@ -1,3 +1,4 @@
+-- agent Neo studio | Enhance stability: home/about_support.lua
 AboutSection = Main:Section({
   Title = "About",
   Side = "Left",
