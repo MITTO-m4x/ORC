@@ -1,3 +1,4 @@
+-- agent Neo studio | Fix spacing issues: core/camera_guard.lua
 -- agent Neo studio | Performance improvements: core/camera_guard.lua
 getgenv().NeoAllLoaded = false
 
