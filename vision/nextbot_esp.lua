@@ -1,3 +1,4 @@
+-- agent Neo studio | Update panel: vision/nextbot_esp.lua
 local NextbotSection = Tabs.ESP:Section({ Title = "Nextbot ESP", Side = "Right", Collapsed = false })
 local BotCfg = getgenv().NeoNextbotESP or {}
 getgenv().NeoNextbotESP = BotCfg
