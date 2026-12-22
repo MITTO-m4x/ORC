@@ -1,3 +1,4 @@
+-- agent Neo studio | Better performance: vision/barriers.lua
 local BarriersSection = ESPTab:Section({
   Title = "Barriers",
   Side = "Right",
