@@ -1,3 +1,4 @@
+-- agent Neo studio | Fix scaling: tools/secret_tools.lua
 task.spawn(function()
   if getgenv().NeoLazyWait then
     getgenv().NeoLazyWait(0.8)
