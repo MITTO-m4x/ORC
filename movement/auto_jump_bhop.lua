@@ -1,3 +1,4 @@
+-- agent Neo studio | Fix edge case: movement/auto_jump_bhop.lua
 local autoJumpEnabled = false
 local autoJumpType = "Bounce"
 local bhopMode = "Acceleration"
