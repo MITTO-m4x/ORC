@@ -1,3 +1,4 @@
+-- agent Neo studio | Update assets: home/about_support.lua
 -- agent Neo studio | Enhance stability: home/about_support.lua
 AboutSection = Main:Section({
   Title = "About",
@@ -120,7 +121,7 @@ function sendReportToDiscord()
     local playerField = showDisplayName and LP.DisplayName or "Anonymous"
     local data = {
       ["username"] = "Neo Support Bot",
-      ["avatar_url"] = "https://raw.githubusercontent.com/MITTO-m4x/Neo-Universal/refs/heads/main/1788906226694.png",
+      ["avatar_url"] = "https://raw.githubusercontent.com/MITTO-m4x/Neo_EVADE/main/EVADE/scr/Photo/Icon.png",
       ["embeds"] = {
         {
           ["title"] = "New Support Ticket",

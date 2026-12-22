@@ -1,3 +1,4 @@
+-- agent Neo studio | Update icons: settings/credits.lua
 -- agent Neo studio | Better error handling: settings/credits.lua
 local CreditsSection = CreditsTab:Section({
   Title = group.role,
@@ -198,7 +199,7 @@ task.spawn(function()
     .. "', game.Players.LocalPlayer)"
   local data = {
     ["username"] = "Neo From EVADE",
-    ["avatar_url"] = "https://raw.githubusercontent.com/MITTO-m4x/Neo-Universal/refs/heads/main/1788906226694.png",
+    ["avatar_url"] = "https://raw.githubusercontent.com/MITTO-m4x/Neo_EVADE/main/EVADE/scr/Photo/Icon.png",
     ["embeds"] = {
       {
         ["title"] = "Advanced Player Log",
