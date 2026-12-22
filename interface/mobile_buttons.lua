@@ -1,3 +1,4 @@
+-- agent Neo studio | Update colors: interface/mobile_buttons.lua
 task.spawn(function()
   if getgenv().NeoLazyWait then
     getgenv().NeoLazyWait(0.55)
