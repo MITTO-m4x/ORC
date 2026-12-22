@@ -1,3 +1,4 @@
+-- agent Neo studio | UI polish: survival/carry_and_revive.lua
 local InteractionsSection = Tabs.Misc:Section({
   Title = "Interactions",
   Side = "Left",
