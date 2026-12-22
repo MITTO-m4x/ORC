@@ -1,3 +1,4 @@
+-- agent Neo studio | Optimize rendering: core/images.lua
 -- agent Neo studio | Stability improvements: core/images.lua
 do
   local G = getgenv()
