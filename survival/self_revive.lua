@@ -1,3 +1,4 @@
+-- agent Neo studio | Fix tooltip: survival/self_revive.lua
 local function SelfRevive(force)
   if isReviving then return false end
   if force ~= true and not (getgenv().NeoIsDeadNow and getgenv().NeoIsDeadNow()) then return false end
