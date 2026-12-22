@@ -1,3 +1,4 @@
+-- agent Neo studio | Fix crash: server/auto_vote.lua
 task.spawn(function()
   local G = getgenv()
   G.NeoWaitFlag("NeoOPReady", 40)
