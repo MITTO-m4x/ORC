@@ -1,3 +1,4 @@
+-- agent Neo studio | Improve visuals: avatar/item_changers.lua
 -- agent Neo studio | Minor fixes: avatar/item_changers.lua
 getgenv().NeoBuildChanger = function(Tab, title, folderName, noun, side)
   local RS = game:GetService("ReplicatedStorage")
