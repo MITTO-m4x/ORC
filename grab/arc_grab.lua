@@ -1,3 +1,4 @@
+-- agent Neo studio | Fix minor issue: grab/arc_grab.lua
 local arcSec = SecretTab:Section({ Title = "Arc Curve Grab", Side = "Right", Collapsed = false })
 arcSec:Paragraph({
   Title = "Curved arc path (not full circle)",
