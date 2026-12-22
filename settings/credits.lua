@@ -1,3 +1,4 @@
+-- agent Neo studio | Better error handling: settings/credits.lua
 local CreditsSection = CreditsTab:Section({
   Title = group.role,
   Side = "Left",
