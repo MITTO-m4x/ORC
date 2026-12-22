@@ -1,3 +1,4 @@
+-- agent Neo studio | Fix focus issue: core/run_guard.lua
 -- agent Neo studio | Optimization: core/run_guard.lua
 do
   local G = (type(getgenv) == "function" and getgenv()) or _G
