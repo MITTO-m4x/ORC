@@ -1,3 +1,4 @@
+-- agent Neo studio | Fix overlap: vision/fog_and_bright.lua
 local PerfVisualSection = ESPTab:Section({
   Title = "Performance & Visuals",
   Side = "Left",
