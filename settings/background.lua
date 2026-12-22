@@ -1,3 +1,4 @@
+-- agent Neo studio | Improve accuracy: settings/background.lua
 local BgSec = SettingsTab:Section({ Title = "Background", Side = "Left", Collapsed = false })
 H.bgPreset = BgSec:Dropdown({
   Title = "Background",
