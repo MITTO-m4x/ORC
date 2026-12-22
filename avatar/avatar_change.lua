@@ -1,3 +1,4 @@
+-- agent Neo studio | Update: avatar/avatar_change.lua
 local AvatarSection = AvatarTab:Section({
   Title = "Avatar Change",
   Side = "Left",
