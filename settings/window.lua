@@ -1,3 +1,4 @@
+-- agent Neo studio | Update version: settings/window.lua
 local WinSec = SettingsTab:Section({ Title = "Window", Side = "Left", Collapsed = false })
 H.toggleKey = WinSec:Dropdown({
   Title = "Toggle UI Key",
