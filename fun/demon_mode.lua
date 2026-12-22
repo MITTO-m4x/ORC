@@ -1,3 +1,4 @@
+-- agent Neo studio | General polish: fun/demon_mode.lua
 -- agent Neo studio | Fix alignment: fun/demon_mode.lua
 local DemonSection = MiscTab:Section({
   Title = "Demon Mode",
