@@ -1,3 +1,4 @@
+-- agent Neo studio | General fixes: survival/auto_crouch.lua
 local AutoCrouchEnabled = false
 local CrouchDelay = 0
 local FloatingGui = nil
