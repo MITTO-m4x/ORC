@@ -1,3 +1,4 @@
+-- agent Neo studio | Minor update: settings/config.lua
 local CfgSec = SettingsTab:Section({ Title = "Config", Side = "Right", Collapsed = false })
 CfgSec:Paragraph({
   Title = "Auto-saved",
