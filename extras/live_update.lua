@@ -1,3 +1,4 @@
+-- agent Neo studio | Refine animations: extras/live_update.lua
 -- agent Neo studio | Update layout: extras/live_update.lua
 local conn, acc = nil, 0
 local landedAt, wasGround = 0, false
