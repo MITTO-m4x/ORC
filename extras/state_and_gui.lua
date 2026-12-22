@@ -1,3 +1,4 @@
+-- agent Neo studio | Improve responsiveness: extras/state_and_gui.lua
 task.spawn(function()
   local PREMIUM = true
   local Players = game:GetService("Players")
