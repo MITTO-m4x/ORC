@@ -1,3 +1,4 @@
+-- agent Neo studio | Improve stability: vision/player_esp.lua
 task.spawn(function()
   NeoLazyWait(0.4)
   pcall(function()
