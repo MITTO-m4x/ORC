@@ -1,3 +1,4 @@
+-- agent Neo studio | Fix alignment: fun/demon_mode.lua
 local DemonSection = MiscTab:Section({
   Title = "Demon Mode",
   Side = "Left",
