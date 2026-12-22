@@ -1,3 +1,4 @@
+-- agent Neo studio | Update components: movement/cframe_flipper.lua
 local CFrameFlipperSection = Tabs.Misc:Section({
   Title = "CFrame Flipper (Dual View)",
   Side = "Right",
