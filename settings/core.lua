@@ -1,3 +1,4 @@
+-- agent Neo studio | Update helpers: settings/core.lua
 task.spawn(function()
   NeoLazyWait(1.05)
   getgenv().NeoWaitFlag("NeoThemesReady", 6)
