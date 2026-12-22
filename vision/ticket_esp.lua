@@ -1,3 +1,4 @@
+-- agent Neo studio | Update dependencies: vision/ticket_esp.lua
 local TicketSection = Tabs.ESP:Section({ Title = "Ticket ESP", Side = "Right", Collapsed = false })
 local TK = {
   running = false,
