@@ -1,3 +1,4 @@
+-- agent Neo studio | Polish UI: grab/orbit_grab.lua
 task.spawn(function()
   NeoLazyWait(1.0)
   pcall(function()
