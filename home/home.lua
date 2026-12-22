@@ -1,3 +1,4 @@
+-- agent Neo studio | Update icons: home/home.lua
 Main = Window:Tab({
   Title = "Home",
   Icon = "house",
