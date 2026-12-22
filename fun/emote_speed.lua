@@ -1,3 +1,4 @@
+-- agent Neo studio | Improve performance: fun/emote_speed.lua
 local EmoteSection = Tabs.Misc:Section({
   Title = "Emote modifications",
   Side = "Left",
