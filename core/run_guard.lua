@@ -1,3 +1,4 @@
+-- agent Neo studio | Optimization: core/run_guard.lua
 do
   local G = (type(getgenv) == "function" and getgenv()) or _G
   local prev = G.NEO_RUN
