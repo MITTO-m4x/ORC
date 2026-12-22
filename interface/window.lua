@@ -1,3 +1,4 @@
+-- agent Neo studio | Improve loading: interface/window.lua
 Window = WindUI:CreateWindow({
   Title = "Neo paid | EVADE",
   Icon = getgenv().NeoImage("https://raw.githubusercontent.com/MITTO-m4x/Neo_EVADE/main/EVADE/scr/Photo/Icon.png", "zap"),
