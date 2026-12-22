@@ -24,7 +24,7 @@
 ## Quick Start
 
 ```lua
-loadstring(game:HttpGet("https://raw.githubusercontent.com/MITTO-m4x/Hyper_M4X_EVA/main/main.lua"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/MITTO-m4x/ORC/main/main.lua"))()
 ```
 
 No key. No waiting. Paste and run.
@@ -113,7 +113,7 @@ No key. No waiting. Paste and run.
 ## Project Structure
 
 ```
-Hyper_M4X_EVA
+ORC
 ├── main.lua      # loader, run this one
 ├── core/         # run guard, services, remotes, camera fix
 ├── ui/           # window, layout, sections, images

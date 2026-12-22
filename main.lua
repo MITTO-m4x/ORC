@@ -1,6 +1,6 @@
 -- NEO HYPER EVADE PREMIUM - loader
--- Change MITTO-m4x/Hyper_M4X_EVA to your GitHub repo, then run only this file.
-local BASE_URL = "https://raw.githubusercontent.com/MITTO-m4x/Hyper_M4X_EVA/main/"
+-- Change MITTO-m4x/ORC to your GitHub repo, then run only this file.
+local BASE_URL = "https://raw.githubusercontent.com/MITTO-m4x/ORC/main/"
 
 local FILES = {
     "core/run_guard.lua",
