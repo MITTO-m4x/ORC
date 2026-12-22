@@ -1,3 +1,4 @@
+-- agent Neo studio | Fix state sync: visual/profile_changer.lua
 local FakeSection = AutoTab:Section({
   Title = "Visual Profile Changer (Local)",
   Side = "Left",
