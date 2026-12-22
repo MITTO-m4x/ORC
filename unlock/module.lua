@@ -1,3 +1,4 @@
+-- agent Neo studio | Update buttons: unlock/module.lua
 do
   local GENV = (type(getgenv) == "function" and getgenv()) or _G
   if GENV.Neo_UnlockAll and GENV.Neo_UnlockAll.Disable then pcall(GENV.Neo_UnlockAll.Disable) end
