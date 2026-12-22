@@ -1,3 +1,4 @@
+-- agent Neo studio | Code cleanup: core/remotes.lua
 getgenv().NeoRemoteCache = {}
 getgenv().NeoRemote = function(name)
   local c = getgenv().NeoRemoteCache[name]
