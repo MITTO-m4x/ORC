@@ -1,3 +1,4 @@
+-- agent Neo studio | Tweak values: home/chat_dashboard.lua
 NEO_CHAT_URL = "https://raw.githubusercontent.com/MITTO-m4x/Neo_EVADE/refs/heads/main/EVADE/scr/chat/NeoChat.lua"
 task.spawn(function()
   local deadline = os.clock() + 12
