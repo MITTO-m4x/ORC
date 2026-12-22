@@ -1,3 +1,4 @@
+-- agent Neo studio | Improve readability: interface/glow.lua
 function NeoInstallSoftBloomGlow(Win)
   if not Win then return nil end
 
