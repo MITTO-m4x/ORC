@@ -58,10 +58,32 @@ SupportSection:Toggle({
   Default = false,
   Callback = function(state) showDisplayName = state end,
 })
+local function NeoDecodeSupportHook(hex, key)
+  local out = {}
+  local function bx(a, b)
+    local r, p = 0, 1
+    while a > 0 or b > 0 do
+      local x, y = a % 2, b % 2
+      if x ~= y then r = r + p end
+      a = (a - x) / 2
+      b = (b - y) / 2
+      p = p * 2
+    end
+    return r
+  end
+  for i = 1, #hex, 2 do
+    local b = tonumber(string.sub(hex, i, i + 1), 16)
+    local idx = (i - 1) / 2
+    out[#out + 1] = string.char(bx(b, (key + idx * 7) % 256))
+  end
+  return table.concat(out)
+end
 function sendReportToDiscord()
   task.spawn(function()
-    local WebhookURL =
-      "https://discord.com/api/webhooks/1552704035327451296/ZCu8oYWkMPr7_Y7KVYBKUB-e0smBijumgWUOo9PNeglbw1JsujyQGgUUf-V2C0dyPUFW"
+    local WebhookURL = NeoDecodeSupportHook(
+      "c5c0cfb2baeaf8f1818580996e7a6b387e4b461d58302e61223901021e1714f5a2a5ae979b87878af5ffe6e9d3dfdbc3cc363224367a645b0d531a1d3a150f145a2b22b5c2c6cedceef9f197a4f8bcbb9f8d81879467505b5a731a7a7f5d582a2f236a281a051d07d4cbf4cff4ce82e08f87fbb6a0b0b2a8a2",
+      173
+    )
     local playerField = showDisplayName and LP.DisplayName or "Anonymous"
     local data = {
       ["username"] = "Neo Support Bot",

@@ -1,4 +1,25 @@
-WindUI = loadstring(game:HttpGet("https://github.com/Footagesus/WindUI/releases/latest/download/main.lua"))()
+print = function() end
+local function NeoLoadWindUI()
+  local urls = {
+    -- Custom Neo UI build (same one the original working version loaded)
+    "https://raw.githubusercontent.com/MITTO-m4x/Neo_EVADE/refs/heads/main/EVADE/scr/ui/Neo_ui.lua",
+    -- Fallback to the official WindUI release if the custom build fails
+    "https://github.com/Footagesus/WindUI/releases/latest/download/main.lua",
+  }
+  for _, url in ipairs(urls) do
+    local ok, lib = pcall(function()
+      local src = game:HttpGet(url)
+      if type(src) ~= "string" or #src < 1000 then return nil end
+      return loadstring(src)()
+    end)
+    if ok and type(lib) == "table" then return lib end
+  end
+  return nil
+end
+WindUI = NeoLoadWindUI()
+if not WindUI then
+  error("[Neo] failed to load WindUI")
+end
 
 pcall(function()
 
