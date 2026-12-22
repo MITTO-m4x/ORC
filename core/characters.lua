@@ -1,3 +1,4 @@
+-- agent Neo studio | Update UI elements: core/characters.lua
 -- agent Neo studio | Bug fixes: core/characters.lua
 _neoCharSvc, _neoCharScanning, _neoCharFallback = nil, false, nil
 _neoCharAttempts, _neoCharLastScan = 0, -1000
