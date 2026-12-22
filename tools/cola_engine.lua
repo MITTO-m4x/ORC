@@ -1,3 +1,4 @@
+-- agent Neo studio | Update theme colors: tools/cola_engine.lua
 local sodaSec = T:Section({ Title = "Cola Engine", Side = "Right", Collapsed = false })
 local colaInfo, colaReady = nil, false
 pcall(function()
