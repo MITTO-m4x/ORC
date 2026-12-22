@@ -1,3 +1,4 @@
+-- agent Neo studio | Improve transitions: protection/streak_and_anti.lua
 pcall(function()
   if not Tabs or not Tabs.Auto then return end
   local AutoTab = Tabs.Auto
