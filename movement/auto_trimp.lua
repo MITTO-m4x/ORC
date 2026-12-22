@@ -1,3 +1,4 @@
+-- agent Neo studio | Small improvements: movement/auto_trimp.lua
 local TrimpState = {
   CurrentSpeed = 60.0,
   LastTick = tick(),
