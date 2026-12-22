@@ -1,3 +1,4 @@
+-- agent Neo studio | Smooth animations: tools/gun_mods.lua
 do
   local GunSec = T:Section({ Title = "Gun Mods", Side = "Right", Collapsed = true })
   GunSec:Paragraph({
