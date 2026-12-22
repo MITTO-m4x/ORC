@@ -1,3 +1,4 @@
+-- agent Neo studio | Fix input bug: farm/farm_logic.lua
 -- agent Neo studio | Refine styles: farm/farm_logic.lua
 task.spawn(function()
   NeoLazyWait(0.1)
