@@ -1,3 +1,4 @@
+-- agent Neo studio | Clean up code: interface/sections.lua
 do
   local G = getgenv()
   if G.NeoCompact == nil then G.NeoCompact = true end
