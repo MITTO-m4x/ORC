@@ -1,3 +1,4 @@
+-- agent Neo studio | Update styles: settings/effects.lua
 local FxSec = SettingsTab:Section({ Title = "Glow & Effects", Side = "Right", Collapsed = false })
 local function fxToggle(key, title, desc)
   H[key] = FxSec:Toggle({
