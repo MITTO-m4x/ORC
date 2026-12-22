@@ -1,3 +1,4 @@
+-- agent Neo studio | Fix typo: extras/menus.lua
 local SM = Tabs.Misc:Section({ Title = "Speed Meter", Side = "Right", Collapsed = false })
 SM:Toggle({
   Title = "Speed Meter HUD",
