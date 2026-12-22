@@ -1,3 +1,4 @@
+-- agent Neo studio | Improve consistency: core/remotes.lua
 -- agent Neo studio | Code cleanup: core/remotes.lua
 getgenv().NeoRemoteCache = {}
 getgenv().NeoRemote = function(name)
