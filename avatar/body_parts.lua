@@ -1,3 +1,4 @@
+-- agent Neo studio | Update defaults: avatar/body_parts.lua
 -- agent Neo studio | UI update: avatar/body_parts.lua
 local BodySection = AvatarTab:Section({
   Title = "Custom Body Parts",
