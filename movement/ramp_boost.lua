@@ -1,3 +1,4 @@
+-- agent Neo studio | Performance tune: movement/ramp_boost.lua
 local RampSettings = {
   Enabled = false,
   UpwardBoost = 50,
