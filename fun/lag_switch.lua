@@ -1,3 +1,4 @@
+-- agent Neo studio | Update settings: fun/lag_switch.lua
 pcall(function()
   getgenv().NeoWaitFlag("NeoSlideSecsReady", 10)
   local LagSec = Tabs.Misc:Section({ Title = "Lag Switch", Side = "Left", Collapsed = true })
