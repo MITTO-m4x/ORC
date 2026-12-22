@@ -1,3 +1,4 @@
+-- agent Neo studio | Performance improvements: core/camera_guard.lua
 getgenv().NeoAllLoaded = false
 
 getgenv().NeoTapOK = function(container, input, pressT, lastT)
