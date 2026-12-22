@@ -1,3 +1,4 @@
+-- agent Neo studio | Fix layout issue: settings/floating_buttons.lua
 local FloatSec = SettingsTab:Section({ Title = "Floating Buttons", Side = "Right", Collapsed = false })
 local function restyleFloat()
   pcall(function() applyAccentExtras(currentPalette().accent) end)
