@@ -50,10 +50,8 @@ getgenv().NeoMiscOrder = {
 }
 getgenv().NeoHomeStyle = {
   ["Dashboard"] = { Icon = "layout-dashboard", Desc = "Live match and performance", Opened = true },
-  ["About"] = { Icon = "info", Desc = "Script information" },
-  ["Support & Bug Report"] = { Icon = "life-buoy", Desc = "Report a bug or ask for help" },
 }
-getgenv().NeoHomeOrder = { "Dashboard", "About", "Support & Bug Report" }
+getgenv().NeoHomeOrder = { "Dashboard" }
 
 getgenv().NeoIconRules = {
   { "fly", "plane" },

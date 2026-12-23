@@ -143,8 +143,8 @@ Files are loaded in the order listed in `main.lua`. Some files are parts of one 
 | Problem | Fix |
 |---|---|
 | Nothing loads | Check your connection and that your executor supports `loadstring` + `HttpGet` |
-| Device lags on start | Wait for **All stages loaded**, the script loads gradually |
-| Found a bug | Use **Support & Bug Report** inside the script or join Discord |
+| Device lags on start | Restart the script once and wait for loading to finish; modules now download with a bounded retry and local cache |
+| Found a bug | Join Discord for support |
 
 ---
 

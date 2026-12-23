@@ -38,25 +38,12 @@ do
   end)
   local cache = G.NeoImageCache or {}
   G.NeoImageCache = cache
-  local BASES = {
-    "https://raw.githubusercontent.com/MITTO-m4x/Neo_EVADE/main/EVADE/scr/Photo/",
-    "https://raw.githubusercontent.com/MITTO-m4x/Neo_EVADE/refs/heads/main/EVADE/scr/Photo/",
-  }
   G.NeoImage = function(url, fallback)
     if cache[url] ~= nil then return cache[url] or fallback end
-    local file = string.match(tostring(url), "([^/]+)$")
-    local candidates = { url }
-    for _, b in ipairs(BASES) do
-      candidates[#candidates + 1] = b .. tostring(file)
+    if type(url) == "string" and string.find(url, "^https://raw%.githubusercontent%.com/") then
+      cache[url] = url
+      return url
     end
-    for _, u in ipairs(candidates) do
-      local ok, body = pcall(function() return game:HttpGet(u) end)
-      if ok and isImageBytes(body) then
-        cache[url] = u
-        return u
-      end
-    end
-    warn("[Neo] image failed to download: " .. tostring(url))
     cache[url] = false
     return fallback
   end
